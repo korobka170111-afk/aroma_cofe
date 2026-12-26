@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma — Спешелти-кофе</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div id="notification" class="notification hidden">
+        <span id="notification-text"></span>
+    </div>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <img src="images/logo.png" alt="Aroma" class="logo-img">
+                <span class="logo-text">Aroma</span>
+            </div>
+            <nav class="nav">
+                <a href="#shop">Каталог</a>
+                <a href="#about">О нас</a>
+                <a href="#delivery">Доставка</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <button class="cart-btn" onclick="toggleCart()" aria-label="Корзина">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M6 6h15l-1.5 9h-12z"/>
+                    <circle cx="9" cy="20" r="1.5"/>
+                    <circle cx="18" cy="20" r="1.5"/>
+                    <path d="M6 6L5 3H2"/>
+                </svg>
+                <span id="cart-count" class="cart-count hidden">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">Specialty Coffee</div>
+                <h1>Откройте мир <span class="text-accent">спешелти-кофе</span></h1>
+                <p>Отборные зёрна с лучших плантаций мира, обжаренные с заботой и мастерством. Каждый глоток — путешествие к истокам вкуса.</p>
+                <div class="hero-buttons">
+                    <a href="#shop" class="btn btn-primary">Выбрать кофе →</a>
+                    <button class="btn btn-outline">Узнать больше</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-photo">
+                    <img src="images/hero-cup.jpg" alt="Чашка кофе">
+                </div>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-value">12+</div>
+                <div class="stat-label">Стран-производителей</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">SCA 85+</div>
+                <div class="stat-label">Оценка качества</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">48ч</div>
+                <div class="stat-label">Свежая обжарка</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img src="images/feature-1.jpg" alt="" class="feature-img">
+                    <div>
+                        <h3>Свежая обжарка</h3>
+                        <p>Обжариваем каждый заказ в день отправки</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="images/feature-2.jpg" alt="" class="feature-img">
+                    <div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставляем по всей России за 2-3 дня</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <img src="images/feature-3.jpg" alt="" class="feature-img">
+                    <div>
+                        <h3>Гарантия качества</h3>
+                        <p>SCA оценка 85+ на каждое зерно</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="shop">
+        <div class="container">
+            <div class="section-header">
+                <h2>Наш каталог</h2>
+                <p>Отборные зёрна со всего мира — от цветочной Эфиопии до шоколадной Бразилии</p>
+            </div>
+
+            <div class="filters">
+                <div class="search-box">
+                    <span class="search-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="M21 21l-4.3-4.3"/>
+                        </svg>
+                    </span>
+                    <input type="text" id="search-input" placeholder="Поиск по названию, стране или вкусу..." oninput="filterProducts()">
+                    <button id="clear-search" class="clear-btn hidden" onclick="clearSearch()">✕</button>
+                </div>
+                <div class="category-filters" id="category-filters">
+                    <button class="filter-btn active" data-category="all" onclick="setCategory('all')">Все</button>
+                    <button class="filter-btn" data-category="light" onclick="setCategory('light')">Светлая</button>
+                    <button class="filter-btn" data-category="medium" onclick="setCategory('medium')">Средняя</button>
+                    <button class="filter-btn" data-category="dark" onclick="setCategory('dark')">Тёмная</button>
+                </div>
+            </div>
+
+            <div id="products-grid" class="products-grid"></div>
+
+            <div id="empty-state" class="empty-state hidden">
+                <p class="empty-title">Ничего не найдено</p>
+                <p class="empty-text">Попробуйте изменить параметры поиска</p>
+                <button class="btn btn-secondary" onclick="resetFilters()">Сбросить фильтры</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <img src="images/logo.png" alt="Aroma" class="logo-img">
+                        <span class="logo-text">Aroma</span>
+                    </div>
+                    <p>Спешелти-кофе с заботой о каждой детали. От зерна до чашки — совершенство в каждом глотке.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Каталог</h4>
+                    <ul>
+                        <li><a href="#">Светлая обжарка</a></li>
+                        <li><a href="#">Средняя обжарка</a></li>
+                        <li><a href="#">Тёмная обжарка</a></li>
+                        <li><a href="#">Подарочные наборы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Информация</h4>
+                    <ul>
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Возврат</a></li>
+                        <li><a href="#">Блог о кофе</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li>hello@aroma.coffee</li>
+                        <li>+7 (800) 123-45-67</li>
+                        <li>Москва, ул. Кофейная, 42</li>
+                        <li class="schedule">Пн-Пт: 9:00 — 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Aroma Specialty Coffee. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-overlay" class="overlay hidden" onclick="toggleCart()"></div>
+    <aside id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <div class="cart-title">
+                <h2>Корзина</h2>
+                <span id="cart-items-count" class="cart-badge">0</span>
+            </div>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div id="cart-footer" class="cart-footer hidden">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Товары (<span id="summary-count">0</span>)</span>
+                    <span id="summary-total">0 ₽</span>
+                </div>
+                <div class="summary-row">
+                    <span>Доставка</span>
+                    <span class="text-green">Бесплатно</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Итого</span>
+                    <span id="summary-grand-total">0 ₽</span>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="openCheckout()">Оформить заказ</button>
+        </div>
+    </aside>
+
+    <div id="product-modal" class="modal hidden" onclick="closeProductModal(event)">
+        <div class="modal-content" id="product-modal-content"></div>
+    </div>
+
+    <div id="checkout-modal" class="modal hidden" onclick="closeCheckout(event)">
+        <div class="modal-content checkout-modal" id="checkout-content"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
